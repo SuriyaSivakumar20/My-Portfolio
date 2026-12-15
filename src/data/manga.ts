@@ -17,6 +17,7 @@ export const navSections = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
+  { id: 'achievements', label: 'Achievements' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -27,7 +28,7 @@ export const hero = {
   status: profile.status,
   kicker: 'Home',
   lead:
-    'I build backend services, automation pipelines and AI-assisted products — currently shipping production code at CaratLane, a Tata product.',
+    'I build backend services, automation pipelines and AI-assisted products — currently engineering full-stack systems at Redkite Solutions, after shipping production code at CaratLane, a Tata product.',
   tagsLeft: ['Developer', 'Problem Solver', 'Lifelong Learner'],
   tagsRight: ['Ideas', 'Code', 'People', 'Impact'],
   footLeft: ['Building', 'A Better Version', 'Everyday'],
@@ -55,15 +56,8 @@ export const about = {
       label: 'Current Role',
       value: 'Associate Software Engineer',
       meta: 'Nov 2026 — Present',
-      lines: ['Red-Kite Solutions', 'Full stack Engineering & automation'],
+      lines: ['Redkite Solutions', 'Business application development'],
     },
-    {
-      label: 'Location',
-      value: 'Bangalore, India',
-      meta: 'Remote / On-site',
-      lines: ['Bangalore, India'],
-    },
-    
   ],
   interests: [
     'Building Products',
@@ -89,6 +83,25 @@ export interface TimelineEntry {
 
 export const timeline: TimelineEntry[] = [
   {
+    id: 'redkite',
+    date: 'Nov 2026 — Present',
+    role: 'Associate Software Engineer',
+    company: 'Redkite Solutions',
+    place: 'Bangalore, India',
+    summary:
+      'Working on business application development and digital solutions, contributing to building, enhancing, and maintaining applications that improve business workflows and operational efficiency.',
+    bullets: [
+      'Developing and maintaining responsive user interfaces using React.js and JavaScript.',
+      'Implementing application features based on business requirements.',
+      'Working with APIs and integrations to connect different systems.',
+      'Customizing application components and improving user experience.',
+      'Collaborating with team members to troubleshoot issues and deliver solutions.',
+    ],
+    panelTitle: 'Software Development, Application Development',
+    tags: ['React.js', 'JavaScript', 'HTML', 'CSS', 'REST APIs', 'API Integration', 'Application Development'],
+    current: true,
+  },
+  {
     id: 'caratlane',
     date: 'Dec 2025 — Sept 2026',
     role: 'Software Developer Intern',
@@ -103,8 +116,7 @@ export const timeline: TimelineEntry[] = [
       'Performed root-cause analysis on live system failures and shipped fixes with the team.',
     ],
     panelTitle: 'Tech stack',
-    tags: ['Golang', 'Python', 'Oracle', 'Magento', 'Freshservice', 'Automation', 'Git', 'Linux', 'Ruby on rails', 'Typescript', 'Kafka', 'Redis', 'Strapi'],
-    current: true,
+    tags: ['Golang', 'Python', 'Oracle', 'Magento', 'Freshservice', 'Automation', 'Git', 'Linux', 'Ruby on Rails', 'TypeScript', 'Kafka', 'Redis', 'Strapi'],
   },
   {
     id: 'lse',
@@ -362,7 +374,6 @@ export const contact = {
     { label: 'Email', value: links.emailRaw, href: links.email },
     { label: 'LinkedIn', value: 'linkedin.com/in/suriya-sivakumar', href: links.linkedin },
     { label: 'GitHub', value: 'github.com/SuriyaSivakumar20', href: links.github },
-    { label: 'Location', value: 'Pondicherry, India', href: links.map },
   ],
   aside: ['New Ideas', 'Collaboration', 'Opportunities', 'Good Conversations'],
   button: 'Send message',
@@ -374,5 +385,92 @@ export const sectionIndex = [
   { n: '03', id: 'experience', name: 'Experience', note: 'My journey' },
   { n: '04', id: 'projects', name: 'Projects', note: 'My work' },
   { n: '05', id: 'skills', name: 'Skills', note: 'My toolbox' },
-  { n: '06', id: 'contact', name: 'Contact', note: 'Get in touch' },
+  { n: '06', id: 'achievements', name: 'Achievements', note: 'Milestones' },
+  { n: '07', id: 'contact', name: 'Contact', note: 'Get in touch' },
+];
+
+/* ---------------------------------------------------------- ACHIEVEMENTS */
+// restored from the pre-manga portfolio (content.ts, commit 2415aae^); photos in public/achievements
+export interface Achievement {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  date: string;
+  meta: string;
+}
+
+export const achievements: Achievement[] = [
+  {
+    id: 'caratlane',
+    title: 'CaratLane Internship',
+    description:
+      'A real-world experience at a Tata Product. Worked on improving the user experience of the EZ Sales app, its backend working concept, and internal team dependency automation scripts.',
+    image: '/achievements/caratlane.jpg',
+    date: 'Dec 2025',
+    meta: 'Internship',
+  },
+  {
+    id: 'global-ai-hackathon',
+    title: 'Global AI Hackathon 2025 — Selected',
+    description:
+      'Selected in one of the Global AI Hackathons. Built a vision-based accessibility tool for the visually impaired in 48 hours — turning a real-world problem into a productive solution.',
+    image: '/achievements/hackathon-victory.jpg',
+    date: 'Nov 2025',
+    meta: 'Hackathon',
+  },
+  {
+    id: 'motivation',
+    title: 'Motivation Session',
+    description:
+      'Conducted a motivation session for first-year students at my college — sharing my journey and insights to inspire them, alongside my friends.',
+    image: '/achievements/motivation-session.jpg',
+    date: 'Oct 2025',
+    meta: 'Talks',
+  },
+  {
+    id: 'lse',
+    title: 'LSE Internship',
+    description:
+      'A great stint at LSE Global Academy — developed interpersonal skills and trained students to see English as just a language. Incredible team spirit.',
+    image: '/achievements/lse-internship.jpg',
+    date: 'Sep 2025',
+    meta: 'Internship',
+  },
+  {
+    id: 'offer-letter',
+    title: 'First Offer Letter',
+    description:
+      'A memorable day celebrating years of hard work, late-night coding, and amazing friendships.',
+    image: '/achievements/offer-letter.jpg',
+    date: 'Sep 2025',
+    meta: 'Milestone',
+  },
+  {
+    id: 'open-source',
+    title: 'Open Source Journey',
+    description:
+      'Contributed to multiple AI open-source repositories — 10+ merged PRs across projects in NLP tooling and ML utilities.',
+    image: '/achievements/open-source.jpg',
+    date: 'Mar 2025',
+    meta: 'Community',
+  },
+  {
+    id: 'tech-talk',
+    title: 'First Tech Talk',
+    description:
+      'Gave my first public paper presentation on Business Intelligence at the university level. Nervous but thrilled!',
+    image: '/achievements/tech-talk.jpg',
+    date: 'Oct 2024',
+    meta: 'Talks',
+  },
+  {
+    id: 'innovation',
+    title: 'Best Innovation Award',
+    description:
+      'Received the Best Innovation Award at our college\u2019s first-ever inter-departmental event for a gamified learning concept that engaged 50+ students.',
+    image: '/achievements/innovation-award.jpg',
+    date: 'Dec 2023',
+    meta: 'Award',
+  },
 ];
