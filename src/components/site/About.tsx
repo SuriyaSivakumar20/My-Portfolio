@@ -1,31 +1,23 @@
-import Section from './Section';
-import { about } from '../../data/manga';
-
-// the lead sentence only; the rest of the intro predates the current role
-const lede = about.intro.split('. ')[0] + '.';
+import { about } from '../../data/site';
+import Head from './Head';
 
 export default function About() {
   return (
-    <Section id="about" no={1} tone="yellow" title="About" note="The short version.">
-      <p className="lede" data-reveal>{lede}</p>
-
-      <dl className="spec" data-reveal>
-        {about.blocks.map((b) => (
-          <div key={b.label}>
-            <dt>{b.label}</dt>
-            <dd>
-              <strong className="font-semibold">{b.value}</strong> <span className="faint">· {b.meta}</span>
-              {b.lines.filter((l) => l !== b.value).map((l) => (
-                <span key={l} className="block muted">{l}</span>
-              ))}
-            </dd>
-          </div>
-        ))}
+    <section id="about" className="sec wrap" aria-labelledby="about-title">
+      <div className="split" data-reveal>
+        <div><Head no="02" label="About" title={about.title} id="about-title" /></div>
         <div>
-          <dt>Into</dt>
-          <dd>{about.interests.join(', ')}.</dd>
+          <p className="muted">{about.body}</p>
+          <ol className="flex flex-wrap gap-3 mt-10">
+            {about.verbs.map((v, i) => (
+              <li key={v} className="card card--sm min-w-[7.5rem]">
+                <span className="meta">{String(i + 1).padStart(2, '0')}</span>
+                <b className="meta text-[var(--fg)]">{v}</b>
+              </li>
+            ))}
+          </ol>
         </div>
-      </dl>
-    </Section>
+      </div>
+    </section>
   );
 }

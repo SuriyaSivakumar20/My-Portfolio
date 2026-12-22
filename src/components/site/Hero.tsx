@@ -1,71 +1,36 @@
-import { useEffect, useRef } from 'react';
-import { animate, createDrawable } from 'animejs';
-import { profile, links } from '../../data/content';
-import { timeline } from '../../data/manga';
-import { prefersReducedMotion } from '../../lib/anim/reduced';
+import { MouseEvent } from 'react';
+import { hero } from '../../data/site';
+import { scrollToSection } from '../../lib/scroll';
 
-const [now, before] = timeline;
+const go = (id: string) => (e: MouseEvent) => {
+  e.preventDefault();
+  scrollToSection(id);
+};
 
 export default function Hero() {
-  const root = useRef<HTMLElement>(null);
-  const ring = useRef<SVGPathElement>(null);
-  const poster = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // next frame, so the highlighter transition actually runs
-    const id = requestAnimationFrame(() => root.current!.classList.add('is-in'));
-    if (!prefersReducedMotion()) {
-      animate(createDrawable(ring.current!), { draw: ['0 0', '0 1'], duration: 1100, delay: 900, ease: 'inOutQuad' });
-      // the poster drops onto the page like a print being pinned
-      animate(poster.current!, { opacity: [0, 1], translateY: [-40, 0], rotate: [-8, 0], duration: 1300, delay: 200, ease: 'outElastic(1, .75)' });
-    }
-    return () => cancelAnimationFrame(id);
-  }, []);
-
   return (
-    <header id="home" ref={root} className="hero band band--cream">
-      <div className="wrap hero__inner">
-        <div className="hero__text">
-          <p className="hero__hello">Hello — I'm {profile.name}, a software engineer.</p>
-          <h1 className="display hero__title">
-            I don't just write code <span className="mark">I build solutions</span>,I turn complex problems into practical{' '}
-            <span className="circled">
-              scalable products
-              <svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
-                <path ref={ring} d="M22 18 C 70 4, 230 2, 284 22 C 304 32, 296 62, 240 72 C 170 82, 60 80, 18 64 C -4 54, 2 26, 44 14 C 70 8, 96 7, 120 8" />
-              </svg>
-            </span>
-          </h1>
-        </div>
-
-        <figure className="hero__poster">
-          <div ref={poster}>
-            <div className="fig__frame">
-              <span className="fig__tape" aria-hidden="true" />
-              <img src="/art/hero-poster.jpg" alt={`Illustrated portrait of ${profile.name}`} width={1400} height={788} fetchPriority="high" />
-            </div>
-          </div>
-        </figure>
-
-        <dl className="hero__meta">
-          <div>
-            <dt className="mono faint">Now</dt>
-            <dd>{now.role}, {now.company} <span className="faint">({now.date.split(' — ')[0]} – )</span></dd>
-          </div>
-          <div>
-            <dt className="mono faint">Before</dt>
-            <dd>{before.role}, {before.company}</dd>
-          </div>
-          <div>
-            <dt className="mono faint">Elsewhere</dt>
-            <dd className="flex flex-wrap gap-x-4">
-              <a className="link" href={links.resume} target="_blank" rel="noreferrer">Résumé (PDF)</a>
-              <a className="link" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
-              <a className="link" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            </dd>
-          </div>
-        </dl>
+    <section id="home" className="hero" aria-labelledby="hero-title">
+      <div className="hero__panel" aria-hidden="true">
+        <span className="hero__s">S</span>
+        <span className="meta hero__caption">{hero.caption}</span>
       </div>
-    </header>
+      <div className="wrap hero__body">
+        <p className="eyebrow">{hero.eyebrow.join('  /  ')}</p>
+        <h1 id="hero-title" className="h1">
+          {hero.title.map((t) => <span key={t} className="block">{t}</span>)}
+        </h1>
+        <p className="lead">{hero.lead}</p>
+        <div className="flex flex-wrap gap-3">
+          <a href="#work" className="pill pill--solid" onClick={go('work')}>Explore selected work <span aria-hidden="true">↗</span></a>
+          <a href="#contact" className="pill" onClick={go('contact')}>Contact me <span aria-hidden="true">↗</span></a>
+        </div>
+        <p className="meta">{hero.focus.join(' / ')}</p>
+      </div>
+      <ol className="wrap pillars">
+        {hero.pillars.map((p, i) => (
+          <li key={p}><b>{String(i + 1).padStart(2, '0')}</b><span className="meta">{p}</span></li>
+        ))}
+      </ol>
+    </section>
   );
 }

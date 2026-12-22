@@ -1,36 +1,20 @@
-import Section from './Section';
-import { timeline } from '../../data/manga';
+import { experience } from '../../data/site';
+import Head from './Head';
 
 export default function Experience() {
   return (
-    <Section id="experience" no={2} tone="cream" title="Work" note="Newest first. Open a row for the details.">
-      <div className="xp" data-reveal>
-        {timeline.map((t, i) => (
-          <details key={t.id} open={i < 2}>
-            <summary>
-              <span className="xp__date mono faint">{t.date}</span>
-              <span className="xp__role">
-                {t.role} <span className="xp__co">at {t.company}</span>
-                {t.current && <span className="tag">now</span>}
-              </span>
-              <span className="xp__toggle" aria-hidden="true">+</span>
-            </summary>
-            <div className="xp__body">
-              <p className="muted">{t.summary}</p>
-              {t.bullets.length > 0 && (
-                <ul className="ticks">
-                  {t.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              )}
-              <p className="mono faint">
-                {t.place} · {t.tags.join(', ')}
-              </p>
-            </div>
-          </details>
+    <section id="experience" className="sec wrap" aria-labelledby="experience-title">
+      <Head no="03" label="Experience" title={['The work behind the work.']} id="experience-title" />
+      <ol className="timeline mt-12">
+        {experience.map((x) => (
+          <li key={x.company} data-reveal>
+            <p className="meta">{x.role}</p>
+            <h3 className="h3">{x.company}</h3>
+            <p className="muted text-sm">{x.summary}</p>
+            <p className="meta mt-6">{x.tags.join(' / ')}</p>
+          </li>
         ))}
-      </div>
-    </Section>
+      </ol>
+    </section>
   );
 }

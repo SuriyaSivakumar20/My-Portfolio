@@ -1,22 +1,20 @@
-import Section from './Section';
-import { skillGroups } from '../../data/manga';
+import { toolkit } from '../../data/site';
+import Head from './Head';
 
 export default function Skills() {
   return (
-    <Section id="skills" no={4} tone="ink" title="Toolbox" note="What I reach for, grouped roughly by layer.">
-      <div className="tools" data-reveal>
-        {skillGroups.map((g) => (
-          <div key={g.id}>
-            <h3>{g.title}</h3>
-            <p className="faint">{g.blurb}</p>
-            <ul>
-              {g.items.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
+    <section id="stack" className="sec wrap" aria-labelledby="stack-title">
+      <Head no="04" label="Toolkit" title={['The tools behind the work.']} id="stack-title" />
+      <div className="grid gap-4 md:grid-cols-2 mt-12">
+        {toolkit.map((g) => (
+          <div key={g.label} className="card" data-reveal>
+            <p className="meta">{g.label}</p>
+            <ul className="flex flex-wrap gap-2 mt-3">
+              {g.items.map((s) => <li key={s} className="chip">{s}</li>)}
             </ul>
           </div>
         ))}
       </div>
-    </Section>
+    </section>
   );
 }
