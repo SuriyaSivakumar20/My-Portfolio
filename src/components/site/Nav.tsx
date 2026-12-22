@@ -25,7 +25,7 @@ export default function Nav() {
   return (
     <header className="nav">
       <nav className="wrap nav__inner" aria-label="Main">
-        <a href="#home" className="logo" onClick={go('home')}>SURIYA.</a>
+        <a href="#home" className="logo" onClick={go('home')}>SURIYA SIVAKUMAR.</a>
         <div className="nav__links">
           {nav.map((s) => (
             <a key={s.id} href={`#${s.id}`} aria-current={active === s.id} onClick={go(s.id)}>{s.label}</a>

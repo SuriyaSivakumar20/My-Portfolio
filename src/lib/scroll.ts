@@ -17,6 +17,7 @@ export function startScroll(): () => void {
 export function scrollToSection(id: string): void {
   const el = document.getElementById(id);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: id === 'home' ? -200 : -68 });
+  const navH = document.querySelector<HTMLElement>('.nav')?.offsetHeight ?? 68;
+  if (lenis) lenis.scrollTo(el, { offset: id === 'home' ? -200 : -navH });
   else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }

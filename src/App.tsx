@@ -5,7 +5,7 @@ import About from './components/site/About';
 import Experience from './components/site/Experience';
 import Projects from './components/site/Projects';
 import Skills from './components/site/Skills';
-import Education from './components/site/Education';
+import Achievements from './components/site/Achievements';
 import Contact from './components/site/Contact';
 import { startScroll } from './lib/scroll';
 import { nav, work } from './data/site';
@@ -30,7 +30,7 @@ export default function App() {
         }),
       { rootMargin: '0px 0px -8% 0px' },
     );
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    document.querySelectorAll('[data-reveal], .sec').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
@@ -58,7 +58,7 @@ export default function App() {
           name: p.title,
           description: p.summary,
           keywords: p.tags.join(', '),
-          ...(p.href ? { url: p.href } : {}),
+          ...(p.live ?? p.github ? { url: p.live ?? p.github } : {}),
           author: { '@type': 'Person', '@id': 'https://suriyasivakumar20.vercel.app/#person' },
         },
       })),
@@ -73,11 +73,11 @@ export default function App() {
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Projects />
         <About />
         <Experience />
+        <Projects />
         <Skills />
-        <Education />
+        <Achievements />
         <Contact />
       </main>
     </>
