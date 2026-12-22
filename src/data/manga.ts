@@ -40,7 +40,7 @@ export const about = {
   kicker: 'About me',
   title: 'About',
   intro:
-    'A Full Stack Engineer and 2026 CSE graduate with hands-on experience building automation pipelines, AI-integrated applications and backend services across production and personal projects. Pursuing my SDE role at CaratLane (A Tata Product) — building internal automation tools, tracing root causes on live system failures and shipping inside an agile engineering team.',
+    'A Full Stack Engineer and 2026 CSE graduate with hands-on experience building automation pipelines, AI-integrated applications and backend services across production and personal projects. Pursuing my SDE role at RedKite Solutions — building internal automation tools, tracing root causes on live system failures and shipping inside an agile engineering team.',
   blocks: [
     {
       label: 'Education',
@@ -89,6 +89,27 @@ export interface TimelineEntry {
 
 export const timeline: TimelineEntry[] = [
   {
+    id: 'redkite-solutions',
+    date: 'Nov 2026 — Present',
+    role: 'Associate Software Engineer',
+    company: 'Redkite Solutions',
+    place: 'Bangalore, India',
+    summary:
+      'Working on developing and enhancing business applications, building custom user interfaces, implementing application workflows, and integrating backend services to deliver efficient and scalable software solutions.',
+    bullets: [
+      'Developing and maintaining business applications with a focus on functionality and user experience.',
+      'Building custom interfaces and interactive dashboards using React and JavaScript.',
+      'Working on application integrations, API configurations, and data management.',
+      'Troubleshooting application issues, debugging workflows, and improving system reliability.',
+      'Collaborating with team members to translate business requirements into technical solutions.',
+    ],
+    panelTitle: 'Tech stack',
+    tags: [
+      'JavaScript','React.js','HTML','CSS','REST APIs','JSON','Java','SQL','UI Development','Integrations','Debugging',
+    ],
+    current: true,
+  },
+  {
     id: 'caratlane',
     date: 'Dec 2025 — Sept 2026',
     role: 'Software Developer Intern',
@@ -104,7 +125,6 @@ export const timeline: TimelineEntry[] = [
     ],
     panelTitle: 'Tech stack',
     tags: ['Golang', 'Python', 'Oracle', 'Magento', 'Freshservice', 'Automation', 'Git', 'Linux', 'Ruby on rails', 'Typescript', 'Kafka', 'Redis', 'Strapi'],
-    current: true,
   },
   {
     id: 'lse',
