@@ -64,9 +64,8 @@ export const work = {
   ] as Project[],
   more: [
     { title: 'IPv6 Transmission Mechanism', note: 'Study of how IPv6 traffic is carried across networks.', tags: ['Networking'] },
-    { title: 'Smart Agriculture Monitoring', note: 'ESP32 sensor node reporting field conditions.', tags: ['ESP32', 'IoT'] },
-    { title: 'ICCIS', note: 'Node.js and MongoDB app with Selenium-driven automation.', tags: ['Node.js', 'MongoDB', 'Selenium'] },
-    { title: 'Invoice Sync Automation', note: 'Scripts that keep invoice records in sync between internal systems.', tags: ['Backend', 'Automation'] },
+    { title: 'Bulk Email Automation', note: 'A platform to schedule and dispatch validated emails to 1,000+ recipients, with reusable automation flows to reduce manual communication effort.', tags: ['Python', 'Automation', 'SMTP'] },
+    { title: 'Customize Website', note: 'Creating Customize personnal websites..', tags:['Node.js','React', 'Tailwind'] },
   ],
 };
 

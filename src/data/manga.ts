@@ -41,7 +41,7 @@ export const about = {
   kicker: 'About me',
   title: 'About',
   intro:
-    'A Full Stack Engineer and 2026 CSE graduate with hands-on experience building automation pipelines, AI-integrated applications and backend services across production and personal projects. Pursuing my SDE role at CaratLane (A Tata Product) — building internal automation tools, tracing root causes on live system failures and shipping inside an agile engineering team.',
+    'A Full Stack Engineer and 2026 CSE graduate with hands-on experience building automation pipelines, AI-integrated applications and backend services across production and personal projects. Currently working as an Associate Software Engineer role at RedKite Solutions — building internal automation tools, tracing root causes on live system failures and shipping inside an agile engineering team.',
   blocks: [
     {
       label: 'Education',
@@ -98,7 +98,7 @@ export const timeline: TimelineEntry[] = [
       'Collaborating with team members to troubleshoot issues and deliver solutions.',
     ],
     panelTitle: 'Software Development, Application Development',
-    tags: ['React.js', 'JavaScript', 'HTML', 'CSS', 'REST APIs', 'API Integration', 'Application Development'],
+    tags: ['React.js', 'JavaScript', 'HTML', 'CSS', 'REST APIs', 'API Integration', 'Application Development','Business Requirement', 'Troubleshooting', 'Collaboration'],
     current: true,
   },
   {
@@ -212,7 +212,6 @@ export const projects: MangaProject[] = [
       'MySQL schema with role-based access control and scoring audit trails.',
     ],
     stack: ['Python', 'OpenAI API', 'Google API', 'MySQL', 'NLP', 'Vercel'],
-    github: 'https://github.com/SuriyaSivakumar20/FoundersAICircle',
     live: 'https://founderscircleai.vercel.app',
   },
   {
@@ -258,7 +257,6 @@ export const projects: MangaProject[] = [
       'Rule-based checks were not enough — this learns the phrasing instead.',
     ],
     stack: ['Python', 'TensorFlow', 'Cybersecurity', 'NLP'],
-    github: 'https://github.com/SuriyaSivakumar20/Phishing-Detection',
   },
   {
     id: 'resume-screener',
@@ -274,7 +272,6 @@ export const projects: MangaProject[] = [
       'Pandas preprocessing normalises raw resume text before scoring.',
     ],
     stack: ['Python', 'BERT', 'Scikit-learn', 'Pandas', 'NLP', 'React'],
-    github: 'https://github.com/SuriyaSivakumar20/Resume-Screening',
   }
 ];
 
